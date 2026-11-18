@@ -1,5 +1,6 @@
 {
-  // Cloudflare: publish the static export in ./out as static assets. No server code, no OpenNext.
+  // OFFLINE MODE (18 Nov 2026): the domain serves only ./holding. To bring the site back, set
+  // assets.directory to "./out" and not_found_handling to "404-page". See TEMPLATE.md.
   // Build command: npm run build. Deploy command: npx wrangler deploy.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "drahmedelhoshy",
@@ -8,8 +9,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
-    "directory": "./out",
+    "directory": "./holding",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "single-page-application"
   }
 }
